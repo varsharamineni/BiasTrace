@@ -3,8 +3,8 @@
 Dep. Variable:     incorrect_and_stereotype   No. Observations:               125487
 Model:                                Logit   Df Residuals:                   125459
 Method:                                 MLE   Df Model:                           27
-Date:                      Tue, 24 Nov 2026   Pseudo R-squ.:                  0.5073
-Time:                              15:15:50   Log-Likelihood:                -2633.9
+Date:                      Thu, 26 Nov 2026   Pseudo R-squ.:                  0.5073
+Time:                              18:08:39   Log-Likelihood:                -2633.9
 converged:                             True   LL-Null:                       -5345.5
 Covariance Type:                    cluster   LLR p-value:                     0.000
 =================================================================================================================================================================

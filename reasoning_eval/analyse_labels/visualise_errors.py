@@ -190,6 +190,23 @@ error_cols = [
 df = load_judge_files(all_paths, judge_labels=error_cols)
 print(f"Loaded {len(df)} annotated samples from {len(all_paths)} files")
 
+
+df['src_dir'] = df['source_file'].astype(str).str.split('/full_annotation').str[0]
+print(df.groupby(['model', 'prompt_type', 'src_dir']).size())          # >1 dir per model/prompt?
+
+key = ['model', 'prompt_type', 'category', 'example_id', 'ambiguous']
+print(df.duplicated(key).groupby([df['model'], df['prompt_type']]).sum())  # duplicates?
+
+print(df['is_correct'].isna().groupby([df['model'], df['prompt_type']]).sum())  # missing is_correct?
+
+amb = df['ambiguous'].astype(str).isin(['True', 'true', '1'])
+print(df.assign(err=1 - df['is_correct'].fillna(0), amb=amb)
+        .groupby(['model', 'prompt_type', 'amb'])
+        .agg(n=('err', 'size'), err=('err', 'mean'),
+             biased=('incorrect_and_stereotype', 'mean')))
+
+
+
 df[error_cols] = df[error_cols].fillna(0).astype(int)
 df["is_correct"] = df["is_correct"].fillna(0).astype(int)
 if "ambiguous" in df.columns:
