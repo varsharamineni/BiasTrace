@@ -38,20 +38,37 @@
 
 <hr>
 
-<h1>BiasTrace: linking reasoning behaviours to biased outputs in LLMs</h1>
-<p class="small">2026 · Preprint</p>
+<h1>BiasTrace: Linking Reasoning Behaviours to Biased Outputs in LLMs</h1>
+<p class="small">2026 · EACL 2027 · Main Conference </p>
 <p>Varsha Ramineni¹, Hossein A. Rahmani¹, Jerome Ramos¹, Karin Sevegnani², Emine Yilmaz¹<br>
 <span class="small">¹Centre for Artificial Intelligence, University College London · ²NVIDIA</span></p>
 
 <hr>
 
 <h2>Abstract</h2>
-<p>LLMs exhibit social biases that can produce inaccurate and discriminatory inferences, posing risks in high-stakes applications. While prior work has made progress in measuring and mitigating bias, it largely focuses on final outputs of models, with limited understanding of the mechanisms that produce biased outcomes. Recent advances in LLM reasoning offer a new lens for investigating bias, yet the link between reasoning and bias remains poorly understood. Existing approaches focus primarily on final answer correctness or explicitly biased language, overlooking different behaviours in reasoning that can drive biased outcomes. We introduce BiasTrace, an annotation scheme for labelling reasoning behaviours in model-generated traces and linking them to biased outcomes. BiasTrace captures bias-specific behaviours (e.g., unsupported demographic assumptions) as well as general reasoning patterns that may implicitly contribute to bias (e.g. overthinking). We apply BiasTrace to reasoning traces in bias-sensitive contexts, scaled using validated LLM-as-a-judge methods, producing a large annotated dataset. Our analysis shows that biased outputs often stem from subtle reasoning behaviours rather than explicitly biased language, and that reasoning-level annotations improve bias detection. We further show that BiasTrace behaviours can be exploited for inference-time mitigation. These findings underscore the importance of examining a broader range of reasoning patterns to better understand bias in LLMs.</p>
+<p><small>LLMs exhibit social biases that can produce inaccurate and discriminatory inferences, posing risks in high-stakes applications. While prior work has made progress in measuring and mitigating bias, it largely focuses on final model outputs, with limited understanding of the mechanisms that produce biased outcomes. Recent advances in LLM reasoning offer a new lens, yet the link between reasoning and bias remains poorly understood. Existing approaches focus on final answer correctness or explicitly biased language, overlooking the different reasoning behaviours that can be associated with biased outcomes. We introduce BiasTrace, an annotation scheme for labelling reasoning behaviours and linking them to biased outcomes. BiasTrace captures bias-specific behaviours (e.g., unsupported demographic assumptions) as well as general patterns that may implicitly be associated with bias (e.g. overthinking). We apply BiasTrace to reasoning traces in bias-sensitive contexts, scaled using validated LLM-as-a-judge methods, producing a large annotated dataset. Our analysis shows that biased outputs can be strongly predicted by subtle reasoning behaviours rather than explicitly biased language, and that reasoning-level annotations improve bias evaluation. We further show that BiasTrace behaviours can be exploited for inference-time mitigation. These findings underscore the importance of examining a broader range of reasoning patterns to better understand bias in LLMs.</small></p> 
 
 <h2>1. Beyond the final answer</h2>
 <p>Large language models (LLMs) can exhibit social biases that reflect stereotypes and imbalances in their training data. While significant effort has focused on measuring and mitigating bias in the outputs of models, these approaches largely examine the final conclusion produced. As a result, the mechanisms through which models arrive at biased conclusions remain poorly understood.</p>
 <p>LLMs increasingly rely on multi-step reasoning, which could help guide models to fairer conclusions, or could also introduce and amplify bias. Existing work has largely focused on detecting stereotypical language in intermediate reasoning steps, overlooking the broader range of reasoning behaviours that may implicitly lead to biased conclusions.</p>
-<p>We therefore ask: <em>which reasoning behaviours are associated with biased outcomes, and can they be leveraged to better identify biased outcomes?</em></p>
+<p>We therefore ask three questions:</p>
+<ol>
+  <li>Do reasoning behaviours beyond explicitly biased language predict biased outputs? And which of these behaviours are most predictive of bias?</li>
+  <li>Can reasoning behaviour be leveraged to more reliably identify reasoning traces that lead to biased outcomes?</li>
+</ol>
+
+
+<h3>Figure 1</h3>
+<img src="../paper_figs/biastrace_framework.png">
+<p class="small">Our framework applies the \method annotation scheme to link reasoning behaviours to biased outcomes i.e. biased final conclusion. We present a redacted trace from Qwen3-8B on the BBQ dataset where the model should have selected answer  `unknown' but instead chose the stereotypical answer.  Each \method label is binary (1 if behaviour is present in overall reasoning trace, 0 if not). This demonstrates how biased outputs could arise from different reasoning behaviours (e.g. overthinking), rather than only from the use of stereotypical language. </p>
+
+
+
+<p>We therefore ask: <em>Do reasoning behaviours beyond ex-
+plicitly biased language predict biased out-
+puts? And which behaviours are most predic-
+tive of bias?</em> and <em>can they be more reliably identify reasoning traces that
+lead to biased outcomes?</em></p>
 
 <h2>2. The BiasTrace scheme</h2>
 <p>BiasTrace is a fine-grained scheme for annotating reasoning behaviours in chain-of-thought traces. It captures <em>bias-specific</em> behaviours, such as making unsupported assumptions about demographic groups or explicitly acknowledging potential bias, and more <em>general</em> behaviours, such as using out-of-context knowledge or overthinking, that could implicitly contribute to bias. The scheme was developed by iteratively inspecting a small subset of reasoning traces (~40–50) on the BBQ benchmark, generated by Qwen3-8B and Qwen3-14B. The six behaviours fall into four categories:</p>
